@@ -22,6 +22,7 @@ body {
     background-color: var(--bg-color);
     color: var(--text-main);
     line-height: 1.6;
+    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -70,6 +71,7 @@ h1, h2, h3, .brand-name {
 .catalog-header {
     text-align: center;
     padding: 4rem 2rem 2rem;
+    scroll-margin-top: 90px;
 }
 
 .catalog-header h1 {
@@ -106,6 +108,7 @@ h1, h2, h3, .brand-name {
     display: flex;
     flex-direction: column;
     overflow: hidden; 
+    position: relative;
 }
 
 .product-card:hover {
@@ -113,6 +116,39 @@ h1, h2, h3, .brand-name {
     box-shadow: var(--shadow-hover);
 }
 
+/* Badges and Details */
+.product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+    z-index: 10;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.product-badge.premium { background-color: var(--brand-color); }
+.product-badge.bestseller { background-color: #ff9800; }
+.product-badge.new { background-color: #4caf50; }
+
+.product-rating {
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+}
+
+.stars { color: #f4c430; }
+.rating-count { color: var(--text-muted); margin-left: 4px; }
+
+.product-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+    line-height: 1.4;
+}
 
 .product-img {
     width: 100%;
@@ -182,6 +218,7 @@ footer {
     text-align: center;
     padding: 2rem;
     color: var(--text-muted);
+    background-color: rgb(255, 205, 213);
     font-size: 0.9rem;
 }
 
@@ -220,7 +257,7 @@ footer {
 
     .btn-whatsapp {
         padding: 0.4rem 0.6rem;
-        font-size: 0.60rem;
+        font-size: 14px;
         gap: 4px;
     }
 
@@ -266,4 +303,131 @@ footer {
         justify-content: center;
         text-align: center;
     }
+}
+
+/* Show All Button and Hidden State */
+.product-card.hidden {
+    display: none;
+}
+
+.show-more-container {
+    text-align: center;
+    margin-top: 3rem;
+    padding-bottom: 2rem;
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--brand-color);
+    border: 2px solid var(--brand-color);
+    padding: 0.8rem 2.5rem;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.btn-secondary:hover {
+    background-color: var(--brand-color);
+    color: white;
+    box-shadow: var(--shadow-hover);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* About Section Styles */
+.about-section {
+    margin-top: 5rem;
+    padding: 4rem 2rem;
+    scroll-margin-top: 90px;
+    background-color: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: var(--shadow-light);
+    text-align: center;
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-content h2 {
+    font-size: 2.8rem;
+    color: var(--brand-color);
+    margin-bottom: 1.5rem;
+}
+
+.about-content p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+/* Contact Section Styles */
+.contact-section {
+    margin-top: 5rem;
+    padding: 5rem 2rem;
+    scroll-margin-top: 90px;
+    background-color: var(--card-bg);
+    border-radius: 24px;
+    box-shadow: var(--shadow-light);
+    text-align: center;
+}
+
+.contact-container > h2{
+ font-size: 2.8rem;
+    color: var(--brand-color);
+   
+}
+.creator-credit {
+    font-size: 1.2rem;
+    color: var(--text-main);
+    margin: 1.5rem 0;
+}
+
+.creator-credit strong {
+    color: var(--brand-color);
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.social-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--bg-color);
+    transition: all 0.3s ease;
+    padding: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.social-icon svg {
+    fill: var(--text-muted);
+    width: 100%;
+    height: 100%;
+    transition: fill 0.3s ease;
+}
+
+.social-icon:hover {
+    transform: translateY(-5px);
+    background-color: var(--brand-color);
+}
+
+.social-icon:hover svg {
+    fill: white;
 }

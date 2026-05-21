@@ -31,8 +31,31 @@ document.addEventListener('DOMContentLoaded', () => {
                     } else {
                         window.location.href = url;
                     }
-                }, 1500); // 1.5 seconds ka delay jisse user ko toast padhne ka time mil jaye
+                }, 1500); 
             }
         });
     });
+
+    // Show All functionality
+    const showAllBtn = document.getElementById('show-all-btn');
+    const hiddenProducts = document.querySelectorAll('.product-card.hidden');
+
+    if (showAllBtn) {
+        showAllBtn.addEventListener('click', () => {
+            hiddenProducts.forEach(product => {
+                product.classList.remove('hidden');
+                product.style.animation = 'fadeIn 0.5s ease forwards';
+            });
+            showAllBtn.parentElement.style.display = 'none'; // Hide button container after click
+        });
+    }
+
+    // Catalog link click par saare products dikhana
+    const catalogLink = document.querySelector('a[href="#catalog"]');
+    if (catalogLink && showAllBtn) {
+        catalogLink.addEventListener('click', () => {
+            // Agar products hidden hain, toh button click trigger karo
+            showAllBtn.click();
+        });
+    }
 });
