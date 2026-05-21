@@ -201,6 +201,8 @@ h1, h2, h3, .brand-name {
     font-size: 0.95rem;
     margin-top: auto; /* Pushes button to bottom if titles vary in length */
     transition: background-color 0.3s ease, transform 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .btn-whatsapp:hover {
@@ -256,11 +258,12 @@ footer {
     }
 
     .btn-whatsapp {
-        padding: 0.6rem 0.5rem;
-        font-size: 0.85rem;
-        gap: 6px;
+        padding: 0.6rem 4px;
+        font-size: 0.72rem; /* Font size thoda aur kam kiya taaki ek line mein fit ho */
+        gap: 3px;
         width: 100%;
         justify-content: center;
+        white-space: nowrap; /* Force single line */
     }
 
     .whatsapp-icon {
