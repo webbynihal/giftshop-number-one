@@ -256,14 +256,17 @@ footer {
     }
 
     .btn-whatsapp {
-        padding: 0.4rem 0.6rem;
-        font-size: 14px;
-        gap: 4px;
+        padding: 0.6rem 0.5rem;
+        font-size: 0.85rem;
+        gap: 6px;
+        width: 100%;
+        justify-content: center;
     }
 
     .whatsapp-icon {
-        width: 14px;
-        height: 14px;
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
     }
 }
 
